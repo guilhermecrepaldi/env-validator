@@ -1,0 +1,90 @@
+# Schema de validacao para .env files
+# Author: Guilherme Crepaldi
+# Formato: YAML com chave 'variables'
+
+variables:
+  DB_HOST:
+    type: str
+    required: true
+    description: "Host do banco de dados"
+    pattern: "^[a-zA-Z0-9.-]+$"
+
+  DB_PORT:
+    type: port
+    required: false
+    description: "Porta do banco"
+    default: 5432
+
+  DB_NAME:
+    type: str
+    required: true
+    description: "Nome do database"
+
+  DB_USER:
+    type: str
+    required: true
+    description: "Usuario do banco"
+
+  DB_PASS:
+    type: str
+    required: true
+    description: "Senha do banco"
+
+  SMTP_HOST:
+    type: str
+    required: false
+    description: "Servidor SMTP"
+
+  SMTP_PORT:
+    type: port
+    required: false
+    description: "Porta SMTP"
+    default: 587
+
+  SMTP_USER:
+    type: email
+    required: false
+    description: "Email para SMTP"
+
+  SMTP_PASS:
+    type: str
+    required: false
+    description: "Senha SMTP"
+
+  APP_ENV:
+    type: str
+    required: true
+    description: "Ambiente (development|staging|production)"
+    pattern: "^(development|staging|production)$"
+
+  APP_DEBUG:
+    type: bool
+    required: false
+    description: "Modo debug ligado/desligado"
+
+  APP_URL:
+    type: url
+    required: true
+    description: "URL base da aplicacao"
+
+  SECRET_KEY:
+    type: str
+    required: true
+    description: "Chave secreta para JWT/sessions"
+    pattern: "^.{16,}$"
+
+  LOG_LEVEL:
+    type: str
+    required: false
+    description: "Nivel de log (debug|info|warn|error)"
+    pattern: "^(debug|info|warn|error)$"
+
+  CACHE_TTL:
+    type: int
+    required: false
+    description: "Tempo de cache em segundos"
+
+  MAX_RETRIES:
+    type: int
+    required: false
+    description: "Maximo de tentativas de conexao"
